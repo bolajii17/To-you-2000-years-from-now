@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fff0f3;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        .note {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 400px;
+            z-index: 10;
+            margin: 20px;
+        }
+
+        h2 { color: #ff4d6d; margin-bottom: 10px; }
+        p { color: #555; line-height: 1.6; }
+
+        /* GALLERY STYLING */
+        #photoGallery {
+            display: none; 
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .birthday-img {
+            width: 140px;
+            height: 180px; /* Adjusted height for a better portrait look */
+            object-fit: cover;
+            border-radius: 15px;
+            border: 4px solid #ff4d6d;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        #surpriseBtn {
+            background-color: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.3);
+        }
+
+        #surpriseBtn:hover { transform: scale(1.05); }
+
+        .heart {
+            position: fixed;
+            top: -20px;
+            user-select: none;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .signature { font-style: italic; margin-top: 20px; display: block; color: #888; }
+    </style>
+</head>
+<body>
+
+    <div class="note">
+        <h2>HAPPY BIRTHDAY BABE 🎂</h2>
+        
+        <div id="photoGallery">
+            <img src="https://i.imgur.com/uG9X6fM.jpg" alt="Photo 1" class="birthday-img">
+            
+            </div>
+
+        <p>To my favorite person,</p>
+        <p>
+            I wish you long life and prosperity. I want you to know that I’ll always love you. 
+            I know I’ve made mistakes in the past, and I’m working hard to do better. 
+            Lately, it’s been hard feeling that inconsistency—it’s tiring when I feel overlooked, 
+            but I hope whatever you're going through gets easier. Regardless, I’m in your corner 
+            and I wish you nothing but the best in life.
+        </p>
+        
+        <button id="surpriseBtn" onclick="startSurprise()">Click for a surprise! 🎁</button>
+        
+        <p id="hiddenMessage" style="display:none; color: #ff4d6d; font-weight: bold; margin-top: 20px; font-size: 1.2em;">
+            You're the best thing that ever happened to me! ❤️
+        </p>
+
+        <span class="signature">Love, [sheep 😭]</span>
+    </div>
+
+    <script>
+        function startSurprise() {
+            document.getElementById('photoGallery').style.display = 'flex';
+            document.getElementById('hiddenMessage').style.display = 'block';
+            document.getElementById('surpriseBtn').style.display = 'none';
+            setInterval(createHeart, 300);
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            const emojis = ['❤️', '💖', '💝', '✨', '🌸'];
+            heart.className = 'heart';
+            heart.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            document.body.appendChild(heart);
+
+            const animation = heart.animate([
+                { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                { transform: `translateY(105vh) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+            ], {
+                duration: Math.random() * 3000 + 2000,
+                easing: 'linear'
+            });
+
+            animation.onfinish = () => heart.remove();
+        }
+    </script>
+</body>
+</html>
